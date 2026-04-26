@@ -1,0 +1,220 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0f172a;
+  font-family: 'Segoe UI', sans-serif;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 1.7rem;
+  color: #93c5fd;
+  margin-bottom: 6px;
+  letter-spacing: 2px;
+}
+
+p.subtitle {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.app-container {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 820px;
+  border: 1px solid #334155;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Panel de controles ── */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  align-items: flex-end;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+label {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="color"],
+select {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #e2e8f0;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+input[type="color"] {
+  width: 48px;
+  height: 34px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+input[type="range"] {
+  accent-color: #3b82f6;
+  width: 100px;
+}
+
+.btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.btn-success {
+  background: #22c55e;
+  color: #fff;
+}
+
+.btn-danger {
+  background: #ef4444;
+  color: #fff;
+}
+
+.btn-warning {
+  background: #f59e0b;
+  color: #fff;
+}
+
+/* ── Series activas ── */
+.series-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  min-height: 32px;
+}
+
+.series-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #0f172a;
+  border-radius: 20px;
+  padding: 4px 10px 4px 6px;
+  font-size: 0.8rem;
+  border: 1px solid #334155;
+}
+
+.series-badge .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.series-badge .del {
+  cursor: pointer;
+  color: #ef4444;
+  font-size: 0.75rem;
+  margin-left: 4px;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+
+.series-badge .del:hover {
+  color: #ff6b6b;
+}
+
+/* ── Canvas ── */
+canvas {
+  display: block;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #0c1220;
+  width: 100%;
+  cursor: crosshair;
+}
+
+/* ── Tooltip ── */
+#tooltip {
+  position: fixed;
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  pointer-events: none;
+  display: none;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+}
+
+.footer-note {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: #475569;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .control-group {
+    width: 100%;
+  }
+  
+  input[type="text"],
+  select {
+    width: 100% !important;
+  }
+  
+  .app-container {
+    padding: 16px;
+  }
+  
+  h1 {
+    font-size: 1.3rem;
+  }
+}

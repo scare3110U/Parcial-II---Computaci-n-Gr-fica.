@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ejercicio 2 Graficador de Líneas</title>
+  
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <h1>📈 Graficador de Líneas</h1>
+  <p class="subtitle">Parcial II · Canvas + JavaScript</p>
+
+  <div class="app-container">
+
+    <!-- Controles -->
+    <div class="controls">
+      <div class="control-group">
+        <label>Datos (separados por coma)</label>
+        <input type="text" id="dataInput" placeholder="Ej: 10, 45, 30, 70, 55, 80" style="width:240px"/>
+      </div>
+      <div class="control-group">
+        <label>Nombre serie</label>
+        <input type="text" id="seriesName" placeholder="Serie A" style="width:110px"/>
+      </div>
+      <div class="control-group">
+        <label>Color</label>
+        <input type="color" id="lineColor" value="#3b82f6"/>
+      </div>
+      <div class="control-group">
+        <label>Grosor</label>
+        <input type="range" id="lineWidth" min="1" max="6" value="2"/>
+      </div>
+      <div class="control-group">
+        <label>Estilo</label>
+        <select id="lineStyle">
+          <option value="solid">Sólido</option>
+          <option value="dashed">Discontinuo</option>
+          <option value="dotted">Punteado</option>
+        </select>
+      </div>
+      <div class="control-group" style="flex-direction:row; gap:8px; padding-top:18px;">
+        <button class="btn btn-primary" id="btnAgregar">+ Agregar</button>
+        <button class="btn btn-danger" id="btnLimpiar">Limpiar</button>
+        <button class="btn btn-warning" id="btnExportar">⬇ Exportar</button>
+      </div>
+    </div>
+
+    <!-- Series activas -->
+    <div class="series-list" id="seriesList"></div>
+
+    <canvas id="chart" height="380"></canvas>
+
+    <p class="footer-note">Pasa el cursor sobre el gráfico para ver los valores · Puedes agregar varias series</p>
+  </div>
+
+  <div id="tooltip"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
